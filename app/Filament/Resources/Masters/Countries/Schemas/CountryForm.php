@@ -1,0 +1,26 @@
+<?php
+
+namespace App\Filament\Resources\Masters\Countries\Schemas;
+
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
+use Filament\Schemas\Schema;
+
+class CountryForm
+{
+    public static function configure(Schema $schema): Schema
+    {
+        return $schema
+            ->components([
+                TextInput::make('name')
+                    ->required()
+                    ->maxLength(255)
+                    ->unique(ignoreRecord: true),
+                TextInput::make('code')
+                    ->maxLength(20),
+                Toggle::make('is_active')
+                    ->label('Active')
+                    ->default(true),
+            ]);
+    }
+}

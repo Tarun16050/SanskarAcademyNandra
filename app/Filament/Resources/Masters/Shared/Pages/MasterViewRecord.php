@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Filament\Resources\Users\Pages;
+namespace App\Filament\Resources\Masters\Shared\Pages;
 
-use App\Filament\Resources\Users\UserResource;
 use Filament\Actions\Action;
 use Filament\Actions\EditAction;
 use Filament\Resources\Pages\ViewRecord;
@@ -12,10 +11,8 @@ use Filament\Schemas\Components\EmbeddedSchema;
 use Filament\Schemas\Components\Group;
 use Filament\Support\Icons\Heroicon;
 
-class ViewUser extends ViewRecord
+abstract class MasterViewRecord extends ViewRecord
 {
-    protected static string $resource = UserResource::class;
-
     protected function getHeaderActions(): array
     {
         return [
@@ -23,7 +20,7 @@ class ViewUser extends ViewRecord
                 ->label('Back')
                 ->icon(Heroicon::ArrowLeft)
                 ->color('gray')
-                ->url(UserResource::getUrl('index')),
+                ->url(static::getResource()::getUrl('index')),
             EditAction::make(),
         ];
     }
@@ -36,7 +33,7 @@ class ViewUser extends ViewRecord
                 Action::make('cancel')
                     ->label('Cancel')
                     ->color('gray')
-                    ->url(UserResource::getUrl('index')),
+                    ->url(static::getResource()::getUrl('index')),
             ])->key('view-form-actions'),
         ]);
     }
