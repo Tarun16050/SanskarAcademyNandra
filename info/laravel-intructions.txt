@@ -52,4 +52,9 @@ PHP version: 8.5.14
            php artisan filament:install --panels
            php artisan make:filament-user
 
+    c) Filament CRUD automatically generates form fields and table columns based on your database/model information.
+    php artisan make:filament-resource User --generate
+    with View:
+        php artisan make:filament-page ViewUser --resource=UserResource --type=ViewRecord
+
 =========================================
