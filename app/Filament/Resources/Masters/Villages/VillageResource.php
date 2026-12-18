@@ -28,7 +28,7 @@ class VillageResource extends Resource
 
     protected static ?string $navigationLabel = 'Village List';
 
-    protected static ?int $navigationSort = 4;
+    protected static ?int $navigationSort = 5;
 
     protected static ?string $recordTitleAttribute = 'name';
 

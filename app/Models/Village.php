@@ -10,7 +10,7 @@ class Village extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['district_id', 'name', 'village_code', 'pincode', 'is_active'];
+    protected $fillable = ['sub_district_id', 'name', 'village_code', 'pincode', 'is_active'];
 
     protected function casts(): array
     {
@@ -19,8 +19,8 @@ class Village extends Model
         ];
     }
 
-    public function district(): BelongsTo
+    public function subDistrict(): BelongsTo
     {
-        return $this->belongsTo(District::class);
+        return $this->belongsTo(SubDistrict::class);
     }
 }

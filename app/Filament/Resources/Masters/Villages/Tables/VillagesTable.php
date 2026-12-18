@@ -17,6 +17,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use App\Models\District;
+use Illuminate\Database\Eloquent\Builder;
 
 class VillagesTable
 {
@@ -33,16 +35,19 @@ class VillagesTable
                     ->searchable(),
                 TextColumn::make('pincode')
                     ->searchable(),
-                TextColumn::make('district.name')
-                    ->label('District')
+                TextColumn::make('subDistrict.name')
+                    ->label('Sub District')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('district.state.name')
+                TextColumn::make('subDistrict.district.name')
+                    ->label('District')
+                    ->searchable(),
+                TextColumn::make('subDistrict.district.state.name')
                     ->label('State')
                     ->toggleable(),
-                TextColumn::make('district.state.country.name')
+                TextColumn::make('subDistrict.district.state.country.name')
                     ->label('Country')
-                    ->toggleable(),
+                    ->toggleable(isToggledHiddenByDefault: true),
                 IconColumn::make('is_active')
                     ->label('Active')
                     ->boolean(),
@@ -53,9 +58,16 @@ class VillagesTable
             ])
             ->filters([
                 TrashedFilter::make(),
-                SelectFilter::make('district_id')
+                SelectFilter::make('district')
                     ->label('District')
-                    ->relationship('district', 'name')
+                    ->options(fn (): array => District::query()->orderBy('name')->pluck('name', 'id')->all())
+                    ->searchable()
+                    ->query(fn (Builder $query, array $data): Builder => filled($data['value'] ?? null)
+                        ? $query->whereHas('subDistrict', fn (Builder $q) => $q->where('district_id', $data['value']))
+                        : $query),
+                SelectFilter::make('sub_district_id')
+                    ->label('Sub District')
+                    ->relationship('subDistrict', 'name')
                     ->searchable()
                     ->preload(),
                 TernaryFilter::make('is_active')

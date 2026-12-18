@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class District extends Model
 {
@@ -25,8 +26,13 @@ class District extends Model
         return $this->belongsTo(State::class);
     }
 
-    public function villages(): HasMany
+    public function subDistricts(): HasMany
     {
-        return $this->hasMany(Village::class);
+        return $this->hasMany(SubDistrict::class);
+    }
+
+    public function villages(): HasManyThrough
+    {
+        return $this->hasManyThrough(Village::class, SubDistrict::class);
     }
 }

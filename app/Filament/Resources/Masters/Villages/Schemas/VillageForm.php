@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\Masters\Villages\Schemas;
 
+use App\Models\SubDistrict;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Filament\Schemas\Components\Utilities\Get;
-use Illuminate\Validation\Rules\Unique;
+use Illuminate\Database\Eloquent\Builder;
 
 class VillageForm
 {
@@ -15,19 +15,22 @@ class VillageForm
     {
         return $schema
             ->components([
-                Select::make('district_id')
-                    ->label('District')
-                    ->relationship('district', 'name')
+                Select::make('sub_district_id')
+                    ->label('Sub District (Tehsil)')
+                    ->relationship('subDistrict', 'name', modifyQueryUsing: fn (Builder $query) => $query->with('district'))
+                    // Show the district too, since tehsil names can repeat across districts.
+                    ->getOptionLabelFromRecordUsing(fn (SubDistrict $record): string => "{$record->name} ({$record->district?->name})")
                     ->searchable()
                     ->preload()
                     ->required(),
+                // Village names can repeat inside a tehsil, so only the government code must be unique.
                 TextInput::make('name')
                     ->required()
-                    ->maxLength(255)
-                    ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get) => $rule->where('district_id', $get('district_id'))),
+                    ->maxLength(255),
                 TextInput::make('village_code')
                     ->label('Village Code')
-                    ->maxLength(20),
+                    ->maxLength(20)
+                    ->unique(ignoreRecord: true),
                 TextInput::make('pincode')
                     ->maxLength(10),
                 Toggle::make('is_active')

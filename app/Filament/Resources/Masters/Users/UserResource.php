@@ -28,7 +28,7 @@ class UserResource extends Resource
 
     protected static ?string $navigationLabel = 'User List';
 
-    protected static ?int $navigationSort = 5;
+    protected static ?int $navigationSort = 6;
 
     protected static ?string $recordTitleAttribute = 'name';
 
