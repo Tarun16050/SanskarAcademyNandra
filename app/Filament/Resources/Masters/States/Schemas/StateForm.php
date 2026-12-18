@@ -25,8 +25,12 @@ class StateForm
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get) => $rule->where('country_id', $get('country_id'))),
-                TextInput::make('code')
+                TextInput::make('state_code')
+                    ->label('State Code')
                     ->maxLength(20),
+                TextInput::make('state_short_name')
+                    ->label('Short Name')
+                    ->maxLength(10),
                 Toggle::make('is_active')
                     ->label('Active')
                     ->default(true),

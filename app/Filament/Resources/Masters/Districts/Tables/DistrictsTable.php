@@ -28,7 +28,8 @@ class DistrictsTable
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('code')
+                TextColumn::make('district_code')
+                    ->label('District Code')
                     ->searchable(),
                 TextColumn::make('state.name')
                     ->label('State')

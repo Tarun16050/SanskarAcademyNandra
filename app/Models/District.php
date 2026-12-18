@@ -11,7 +11,7 @@ class District extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['state_id', 'name', 'code', 'is_active'];
+    protected $fillable = ['state_id', 'name', 'district_code', 'is_active'];
 
     protected function casts(): array
     {

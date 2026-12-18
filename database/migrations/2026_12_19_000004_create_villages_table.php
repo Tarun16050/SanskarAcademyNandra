@@ -12,10 +12,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('district_id')->constrained('districts')->cascadeOnDelete();
             $table->string('name');
-            $table->string('code', 20)->nullable();
+            $table->string('village_code', 20)->nullable();
             $table->string('pincode', 10)->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(['district_id', 'name']);
         });

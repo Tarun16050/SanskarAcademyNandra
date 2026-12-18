@@ -28,7 +28,8 @@ class VillagesTable
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('code')
+                TextColumn::make('village_code')
+                    ->label('Village Code')
                     ->searchable(),
                 TextColumn::make('pincode')
                     ->searchable(),

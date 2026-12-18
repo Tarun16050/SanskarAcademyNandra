@@ -10,7 +10,7 @@ class Country extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['name', 'code', 'is_active'];
+    protected $fillable = ['name', 'country_code', 'country_short_name', 'is_active'];
 
     protected function casts(): array
     {

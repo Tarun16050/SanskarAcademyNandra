@@ -25,7 +25,8 @@ class VillageForm
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get) => $rule->where('district_id', $get('district_id'))),
-                TextInput::make('code')
+                TextInput::make('village_code')
+                    ->label('Village Code')
                     ->maxLength(20),
                 TextInput::make('pincode')
                     ->maxLength(10),

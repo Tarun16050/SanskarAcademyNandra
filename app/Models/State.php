@@ -11,7 +11,7 @@ class State extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['country_id', 'name', 'code', 'is_active'];
+    protected $fillable = ['country_id', 'name', 'state_code', 'state_short_name', 'is_active'];
 
     protected function casts(): array
     {

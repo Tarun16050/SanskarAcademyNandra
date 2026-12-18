@@ -27,7 +27,11 @@ class CountriesTable
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('code')
+                TextColumn::make('country_code')
+                    ->label('Country Code')
+                    ->searchable(),
+                TextColumn::make('country_short_name')
+                    ->label('Short Name')
                     ->searchable(),
                 IconColumn::make('is_active')
                     ->label('Active')

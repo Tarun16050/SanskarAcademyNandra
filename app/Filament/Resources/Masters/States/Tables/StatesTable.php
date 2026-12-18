@@ -28,7 +28,11 @@ class StatesTable
                 TextColumn::make('name')
                     ->searchable()
                     ->sortable(),
-                TextColumn::make('code')
+                TextColumn::make('state_code')
+                    ->label('State Code')
+                    ->searchable(),
+                TextColumn::make('state_short_name')
+                    ->label('Short Name')
                     ->searchable(),
                 TextColumn::make('country.name')
                     ->label('Country')

@@ -25,7 +25,8 @@ class DistrictForm
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true, modifyRuleUsing: fn (Unique $rule, Get $get) => $rule->where('state_id', $get('state_id'))),
-                TextInput::make('code')
+                TextInput::make('district_code')
+                    ->label('District Code')
                     ->maxLength(20),
                 Toggle::make('is_active')
                     ->label('Active')

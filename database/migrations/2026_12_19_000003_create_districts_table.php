@@ -12,9 +12,10 @@ return new class extends Migration
             $table->id();
             $table->foreignId('state_id')->constrained('states')->cascadeOnDelete();
             $table->string('name');
-            $table->string('code', 20)->nullable();
+            $table->string('district_code', 20)->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique(['state_id', 'name']);
         });

@@ -10,7 +10,7 @@ class Village extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['district_id', 'name', 'code', 'pincode', 'is_active'];
+    protected $fillable = ['district_id', 'name', 'village_code', 'pincode', 'is_active'];
 
     protected function casts(): array
     {

@@ -16,8 +16,12 @@ class CountryForm
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
-                TextInput::make('code')
+                TextInput::make('country_code')
+                    ->label('Country Code')
                     ->maxLength(20),
+                TextInput::make('country_short_name')
+                    ->label('Short Name')
+                    ->maxLength(10),
                 Toggle::make('is_active')
                     ->label('Active')
                     ->default(true),

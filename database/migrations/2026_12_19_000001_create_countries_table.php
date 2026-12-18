@@ -11,9 +11,11 @@ return new class extends Migration
         Schema::create('countries', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('code', 20)->nullable();
+            $table->string('country_code', 20)->nullable();
+            $table->string('country_short_name', 10)->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();
+            $table->softDeletes();
 
             $table->unique('name');
         });
