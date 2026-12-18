@@ -72,3 +72,17 @@
         @apply btn border border-primary bg-white text-primary hover:bg-primary hover:text-white;
     }
 }
+
+/*
+ * Devanagari needs more line-height (matras sit above/below the line) and no
+ * letter-spacing (it breaks conjuncts). Unlayered so it wins over utilities.
+ */
+[lang='hi'] :is(h1, h2, h3) {
+    letter-spacing: 0;
+    line-height: 1.3;
+}
+
+[lang='hi'] .eyebrow {
+    letter-spacing: 0.02em;
+    font-size: 0.875rem;
+}

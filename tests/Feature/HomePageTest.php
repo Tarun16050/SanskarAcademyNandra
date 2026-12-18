@@ -28,4 +28,27 @@ class HomePageTest extends TestCase
             ->call('setLang', 'fr')
             ->assertSet('lang', 'en');
     }
+
+    public function test_switching_to_hindi_translates_the_page(): void
+    {
+        Livewire::test('pages::home')
+            ->assertSee('Rooted in values.')
+            ->call('setLang', 'hi')
+            ->assertSee('संस्कारों से जुड़े।')
+            ->assertSee('होम')
+            ->assertSee('सर्वाधिकार सुरक्षित')
+            ->assertDontSee('Rooted in values.')
+            ->call('setLang', 'en')
+            ->assertSee('Rooted in values.')
+            ->assertDontSee('संस्कारों से जुड़े।');
+    }
+
+    public function test_chosen_language_is_remembered_in_the_session(): void
+    {
+        $this->withSession(['locale' => 'hi'])
+            ->get('/')
+            ->assertOk()
+            ->assertSee('<html lang="hi">', false)
+            ->assertSee('कल के लिए तैयार।');
+    }
 }

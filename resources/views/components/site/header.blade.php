@@ -29,13 +29,13 @@
                     <x-site.icon name="mail" class="size-4" /> info@svpsnandra.in
                 </a>
                 <span class="hidden items-center gap-2 md:flex">
-                    <x-site.icon name="map-pin" class="size-4" /> Nandra, Madhya Pradesh
+                    <x-site.icon name="map-pin" class="size-4" /> {{ __('Nandra, Madhya Pradesh') }}
                 </span>
             </div>
 
             <div class="flex items-center gap-5">
-                <span class="hidden lg:inline">MP Board · Nursery to Class 12</span>
-                <div class="flex rounded-full bg-white/10 p-1 text-xs font-semibold" role="group" aria-label="Language">
+                <span class="hidden lg:inline">{{ __('MP Board · Nursery to Class 12') }}</span>
+                <div class="flex rounded-full bg-white/10 p-1 text-xs font-semibold" role="group" aria-label="{{ __('Language') }}">
                     <button type="button" wire:click="setLang('en')"
                         @class(['rounded-full px-3 py-1 transition', 'bg-accent text-ink' => $lang === 'en', 'text-white/85 hover:text-white' => $lang !== 'en'])
                         aria-pressed="{{ $lang === 'en' ? 'true' : 'false' }}">English</button>
@@ -53,8 +53,12 @@
             <a href="#top" class="flex min-w-0 items-center gap-3">
                 <span class="grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-accent bg-primary text-lg font-extrabold text-white">SV</span>
                 <span class="leading-tight">
-                    <span class="block text-base font-extrabold tracking-tight text-primary sm:text-lg sm:whitespace-nowrap">Sanskar Vaily Public School</span>
-                    <span class="block font-hindi text-sm text-muted sm:whitespace-nowrap" lang="hi">संस्कार वैली पब्लिक स्कूल · नांदरा</span>
+                    <span class="block text-base font-extrabold tracking-tight text-primary sm:text-lg sm:whitespace-nowrap">{{ __('Sanskar Vaily Public School') }}</span>
+                    @if ($lang === 'hi')
+                        <span class="block text-sm text-muted sm:whitespace-nowrap" lang="en">Sanskar Vaily Public School · Nandra</span>
+                    @else
+                        <span class="block font-hindi text-sm text-muted sm:whitespace-nowrap" lang="hi">संस्कार वैली पब्लिक स्कूल · नांदरा</span>
+                    @endif
                 </span>
             </a>
 
@@ -62,17 +66,17 @@
                 @foreach ($links as $key => $link)
                     <a href="{{ $link['href'] }}"
                         @class(['transition hover:text-primary', 'font-bold text-primary' => $active === $key, 'text-muted' => $active !== $key])
-                        @if ($active === $key) aria-current="page" @endif>{{ $link['label'] }}</a>
+                        @if ($active === $key) aria-current="page" @endif>{{ __($link['label']) }}</a>
                 @endforeach
             </nav>
 
             <div class="hidden items-center gap-3 whitespace-nowrap xl:flex">
-                <a href="#" class="btn-outline">Portal Login</a>
-                <a href="#admissions" class="btn-accent">Apply for Admission</a>
+                <a href="#" class="btn-outline">{{ __('Portal Login') }}</a>
+                <a href="#admissions" class="btn-accent">{{ __('Apply for Admission') }}</a>
             </div>
 
             <button type="button" class="rounded-lg p-2 text-primary hover:bg-soft xl:hidden" @click="open = !open"
-                :aria-expanded="open.toString()" aria-controls="mobile-menu" aria-label="Toggle menu">
+                :aria-expanded="open.toString()" aria-controls="mobile-menu" aria-label="{{ __('Toggle menu') }}">
                 <x-site.icon name="menu" class="size-6" x-show="!open" />
                 <x-site.icon name="x" class="size-6" x-show="open" x-cloak />
             </button>
@@ -83,11 +87,11 @@
             <nav class="container-site flex flex-col gap-1 py-4" aria-label="Mobile">
                 @foreach ($links as $key => $link)
                     <a href="{{ $link['href'] }}" @click="open = false"
-                        @class(['rounded-lg px-3 py-2 hover:bg-page', 'font-bold text-primary' => $active === $key, 'text-muted' => $active !== $key])>{{ $link['label'] }}</a>
+                        @class(['rounded-lg px-3 py-2 hover:bg-page', 'font-bold text-primary' => $active === $key, 'text-muted' => $active !== $key])>{{ __($link['label']) }}</a>
                 @endforeach
                 <div class="mt-3 grid grid-cols-2 gap-3">
-                    <a href="#" class="btn-outline">Portal Login</a>
-                    <a href="#admissions" @click="open = false" class="btn-accent">Apply for Admission</a>
+                    <a href="#" class="btn-outline">{{ __('Portal Login') }}</a>
+                    <a href="#admissions" @click="open = false" class="btn-accent">{{ __('Apply for Admission') }}</a>
                 </div>
             </nav>
         </div>

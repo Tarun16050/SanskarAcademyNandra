@@ -1,7 +1,6 @@
 <?php
 
 use Livewire\Attributes\Session;
-use Livewire\Attributes\Title;
 use Livewire\Component;
 
 /*
@@ -9,9 +8,10 @@ use Livewire\Component;
  * Content is static for now; swap the arrays below for database queries
  * (notices, events, gallery) once the ERP models exist.
  */
-new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] class extends Component
+new class extends Component
 {
-    #[Session]
+    /** Active site language, shared across pages via the session. */
+    #[Session(key: 'locale')]
     public string $lang = 'en';
 
     public function setLang(string $lang): void
@@ -21,39 +21,42 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
 
     public function with(): array
     {
+        // Runs before every render, so all __() strings below use the chosen language.
+        app()->setLocale($this->lang);
+
         return [
             'quickLinks' => [
-                ['icon' => 'graduation-cap', 'title' => 'Admissions', 'text' => 'Enquire, apply online and track your application status.', 'href' => '#admissions'],
-                ['icon' => 'credit-card', 'title' => 'Pay Fees Online', 'text' => 'View dues and pay securely. Instant receipt on success.', 'href' => '#'],
-                ['icon' => 'bus', 'title' => 'Track School Bus', 'text' => 'Parents can see their child’s bus live on the map.', 'href' => '#'],
-                ['icon' => 'file-text', 'title' => 'Results & Report Cards', 'text' => 'View published results and download report cards.', 'href' => '#'],
+                ['icon' => 'graduation-cap', 'title' => __('Admissions'), 'text' => __('Enquire, apply online and track your application status.'), 'href' => '#admissions'],
+                ['icon' => 'credit-card', 'title' => __('Pay Fees Online'), 'text' => __('View dues and pay securely. Instant receipt on success.'), 'href' => '#'],
+                ['icon' => 'bus', 'title' => __('Track School Bus'), 'text' => __('Parents can see their child’s bus live on the map.'), 'href' => '#'],
+                ['icon' => 'file-text', 'title' => __('Results & Report Cards'), 'text' => __('View published results and download report cards.'), 'href' => '#'],
             ],
             'facilities' => [
-                ['icon' => 'monitor', 'title' => 'Smart Classrooms', 'text' => 'Digital boards and well-lit, ventilated rooms for every class.'],
-                ['icon' => 'book', 'title' => 'Library', 'text' => 'Books in English and Hindi, reading corners and periodicals.'],
-                ['icon' => 'flask', 'title' => 'Science Labs', 'text' => 'Physics, chemistry and biology labs for senior classes.'],
-                ['icon' => 'trophy', 'title' => 'Sports & Playground', 'text' => 'Outdoor ground for cricket, kabaddi, athletics and yoga.'],
-                ['icon' => 'bus', 'title' => 'Safe Transport', 'text' => 'Routes across Nandra and nearby villages with live GPS tracking.'],
-                ['icon' => 'shield-check', 'title' => 'Safety & Security', 'text' => 'CCTV, visitor register and trained staff on campus.'],
+                ['icon' => 'monitor', 'title' => __('Smart Classrooms'), 'text' => __('Digital boards and well-lit, ventilated rooms for every class.')],
+                ['icon' => 'book', 'title' => __('Library'), 'text' => __('Books in English and Hindi, reading corners and periodicals.')],
+                ['icon' => 'flask', 'title' => __('Science Labs'), 'text' => __('Physics, chemistry and biology labs for senior classes.')],
+                ['icon' => 'trophy', 'title' => __('Sports & Playground'), 'text' => __('Outdoor ground for cricket, kabaddi, athletics and yoga.')],
+                ['icon' => 'bus', 'title' => __('Safe Transport'), 'text' => __('Routes across Nandra and nearby villages with live GPS tracking.')],
+                ['icon' => 'shield-check', 'title' => __('Safety & Security'), 'text' => __('CCTV, visitor register and trained staff on campus.')],
             ],
             'steps' => [
-                ['title' => 'Enquiry', 'text' => 'Fill the enquiry form or call the school office.'],
-                ['title' => 'Application & Documents', 'text' => 'Submit the form with birth certificate, photos and previous marksheet.'],
-                ['title' => 'Verification', 'text' => 'School verifies documents and may meet the parent and child.'],
-                ['title' => 'Admission Confirmed', 'text' => 'Pay admission fee, get admission number and portal login.'],
+                ['title' => __('Enquiry'), 'text' => __('Fill the enquiry form or call the school office.')],
+                ['title' => __('Application & Documents'), 'text' => __('Submit the form with birth certificate, photos and previous marksheet.')],
+                ['title' => __('Verification'), 'text' => __('School verifies documents and may meet the parent and child.')],
+                ['title' => __('Admission Confirmed'), 'text' => __('Pay admission fee, get admission number and portal login.')],
             ],
             'notices' => [
-                ['day' => '12', 'month' => 'Dec', 'title' => 'Half-yearly exam timetable — Classes 6 to 12', 'tag' => 'Exams', 'tone' => 'info'],
-                ['day' => '10', 'month' => 'Dec', 'title' => 'Winter uniform compulsory from 15 December', 'tag' => 'Circular', 'tone' => 'muted'],
-                ['day' => '05', 'month' => 'Dec', 'title' => 'Fee instalment 3 due on 20 December', 'tag' => 'Fees', 'tone' => 'warning'],
-                ['day' => '01', 'month' => 'Dec', 'title' => 'Annual sports day registrations open', 'tag' => 'Event', 'tone' => 'success'],
+                ['day' => '12', 'month' => __('Dec'), 'title' => __('Half-yearly exam timetable — Classes 6 to 12'), 'tag' => __('Exams'), 'tone' => 'info'],
+                ['day' => '10', 'month' => __('Dec'), 'title' => __('Winter uniform compulsory from 15 December'), 'tag' => __('Circular'), 'tone' => 'muted'],
+                ['day' => '05', 'month' => __('Dec'), 'title' => __('Fee instalment 3 due on 20 December'), 'tag' => __('Fees'), 'tone' => 'warning'],
+                ['day' => '01', 'month' => __('Dec'), 'title' => __('Annual sports day registrations open'), 'tag' => __('Event'), 'tone' => 'success'],
             ],
             'events' => [
-                ['title' => 'Parent–Teacher Meeting', 'when' => 'Sat, 20 Dec · 10:00 AM'],
-                ['title' => 'Annual Sports Day', 'when' => 'Fri, 9 Jan · 8:30 AM'],
-                ['title' => 'Republic Day Celebration', 'when' => 'Mon, 26 Jan · 8:00 AM'],
+                ['title' => __('Parent–Teacher Meeting'), 'when' => __('Sat, 20 Dec · 10:00 AM')],
+                ['title' => __('Annual Sports Day'), 'when' => __('Fri, 9 Jan · 8:30 AM')],
+                ['title' => __('Republic Day Celebration'), 'when' => __('Mon, 26 Jan · 8:00 AM')],
             ],
-            'gallery' => ['Annual Function', 'Sports Day', 'Science Exhibition', 'Independence Day'],
+            'gallery' => [__('Annual Function'), __('Sports Day'), __('Science Exhibition'), __('Independence Day')],
         ];
     }
 };
@@ -68,7 +71,7 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
     ];
 @endphp
 
-<div>
+<div lang="{{ $lang }}">
     <x-site.header active="home" :lang="$lang" />
 
     <main>
@@ -78,40 +81,39 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                 <div>
                     <span class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-warning">
                         <span class="size-1.5 rounded-full bg-accent"></span>
-                        Admissions open · Session 2027–28
+                        {{ __('Admissions open · Session 2027–28') }}
                     </span>
 
                     <h1 class="mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-6xl">
-                        Rooted in values.<br>Ready for tomorrow.
+                        {{ __('Rooted in values.') }}<br>{{ __('Ready for tomorrow.') }}
                     </h1>
 
                     <p class="mt-5 font-hindi text-3xl font-bold text-accent" lang="hi">संस्कार से सफलता तक</p>
 
                     <p class="mt-6 max-w-xl text-lg leading-relaxed text-white/80">
-                        A bilingual English and Hindi medium school for Nursery to Class 12, following the MP Board
-                        curriculum — with caring teachers, modern classrooms and safe, GPS-tracked transport.
+                        {{ __('A bilingual English and Hindi medium school for Nursery to Class 12, following the MP Board curriculum — with caring teachers, modern classrooms and safe, GPS-tracked transport.') }}
                     </p>
 
                     <div class="mt-8 flex flex-wrap gap-4">
-                        <a href="#admissions" class="btn-accent">Apply for Admission</a>
-                        <a href="#gallery" class="btn-white">Take a Campus Tour</a>
+                        <a href="#admissions" class="btn-accent">{{ __('Apply for Admission') }}</a>
+                        <a href="#gallery" class="btn-white">{{ __('Take a Campus Tour') }}</a>
                     </div>
 
                     <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-6">
                         <div>
-                            <dt class="sr-only">Classes</dt>
-                            <dd class="text-2xl font-extrabold">Nursery–12</dd>
-                            <dd class="text-sm text-white/70">Classes</dd>
+                            <dt class="sr-only">{{ __('Classes') }}</dt>
+                            <dd class="text-2xl font-extrabold">{{ __('Nursery–12') }}</dd>
+                            <dd class="text-sm text-white/70">{{ __('Classes') }}</dd>
                         </div>
                         <div>
-                            <dt class="sr-only">Medium</dt>
+                            <dt class="sr-only">{{ __('Medium') }}</dt>
                             <dd class="text-2xl font-extrabold">EN + <span class="font-hindi" lang="hi">हिं</span></dd>
-                            <dd class="text-sm text-white/70">Bilingual medium</dd>
+                            <dd class="text-sm text-white/70">{{ __('Bilingual medium') }}</dd>
                         </div>
                         <div>
-                            <dt class="sr-only">Transport</dt>
+                            <dt class="sr-only">{{ __('Transport') }}</dt>
                             <dd class="text-2xl font-extrabold">GPS</dd>
-                            <dd class="text-sm text-white/70">Tracked school buses</dd>
+                            <dd class="text-sm text-white/70">{{ __('Tracked school buses') }}</dd>
                         </div>
                     </dl>
                 </div>
@@ -122,16 +124,16 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                         {{-- Replace with: <img src="{{ asset('images/campus.jpg') }}" alt="School campus" class="size-full rounded-2xl object-cover"> --}}
                         <div class="flex flex-col items-center gap-3 text-sm">
                             <x-site.icon name="image" class="size-8" />
-                            School campus photo
+                            {{ __('School campus photo') }}
                         </div>
                     </div>
 
                     <a href="#notices" class="absolute bottom-0 left-4 max-w-xs rounded-2xl bg-white p-5 text-ink shadow-xl transition hover:-translate-y-0.5 sm:-left-8 lg:bottom-[-1.5rem]">
                         <span class="flex items-center gap-2 text-xs font-bold tracking-widest text-warning uppercase">
-                            <x-site.icon name="bell" class="size-4 text-accent" /> Latest notice
+                            <x-site.icon name="bell" class="size-4 text-accent" /> {{ __('Latest notice') }}
                         </span>
-                        <span class="mt-2 block font-bold leading-snug">Half-yearly exam timetable for Classes 6–12 published</span>
-                        <span class="mt-1 block text-xs text-muted">12 Dec 2026</span>
+                        <span class="mt-2 block font-bold leading-snug">{{ __('Half-yearly exam timetable for Classes 6–12 published') }}</span>
+                        <span class="mt-1 block text-xs text-muted">{{ __('12 Dec 2026') }}</span>
                     </a>
                 </div>
             </div>
@@ -148,7 +150,7 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                         <h3 class="mt-5 text-lg font-bold text-ink">{{ $link['title'] }}</h3>
                         <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{{ $link['text'] }}</p>
                         <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                            Open <x-site.icon name="arrow-right" class="size-4 transition group-hover:translate-x-1" />
+                            {{ __('Open') }} <x-site.icon name="arrow-right" class="size-4 transition group-hover:translate-x-1" />
                         </span>
                     </a>
                 @endforeach
@@ -162,26 +164,25 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                     {{-- Replace with a real classroom photo --}}
                     <div class="flex flex-col items-center gap-3 text-sm">
                         <x-site.icon name="image" class="size-8" />
-                        Students in classroom photo
+                        {{ __('Students in classroom photo') }}
                     </div>
                 </div>
 
                 <div>
-                    <p class="eyebrow">About our school</p>
-                    <h2 class="section-title mt-3 sm:text-5xl">Education with sanskar, discipline and care</h2>
+                    <p class="eyebrow">{{ __('About our school') }}</p>
+                    <h2 class="section-title mt-3 sm:text-5xl">{{ __('Education with sanskar, discipline and care') }}</h2>
                     <p class="mt-5 text-lg leading-relaxed text-muted">
-                        Sanskar Vaily Public School, Nandra nurtures every child from Nursery to Class 12 under the
-                        MP Board, in both English and Hindi medium.
+                        {{ __('Sanskar Vaily Public School, Nandra nurtures every child from Nursery to Class 12 under the MP Board, in both English and Hindi medium.') }}
                     </p>
 
                     <div class="mt-7 grid gap-4 sm:grid-cols-2">
                         <div class="rounded-2xl bg-page p-5">
-                            <h3 class="font-bold text-primary">Our Vision</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-muted">Confident, value-driven citizens ready for a changing world.</p>
+                            <h3 class="font-bold text-primary">{{ __('Our Vision') }}</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted">{{ __('Confident, value-driven citizens ready for a changing world.') }}</p>
                         </div>
                         <div class="rounded-2xl bg-page p-5">
-                            <h3 class="font-bold text-primary">Our Mission</h3>
-                            <p class="mt-2 text-sm leading-relaxed text-muted">Quality bilingual education, strong values and every child’s safety.</p>
+                            <h3 class="font-bold text-primary">{{ __('Our Mission') }}</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-muted">{{ __('Quality bilingual education, strong values and every child’s safety.') }}</p>
                         </div>
                     </div>
 
@@ -189,9 +190,9 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                         <span class="grid size-14 shrink-0 place-items-center rounded-full bg-accent text-lg font-extrabold text-ink">P</span>
                         <div>
                             <blockquote class="font-semibold leading-snug text-ink">
-                                “Every child is capable of greatness when guided with patience and values.”
+                                {{ __('“Every child is capable of greatness when guided with patience and values.”') }}
                             </blockquote>
-                            <figcaption class="mt-1 text-sm text-muted">— Principal, SVPS Nandra</figcaption>
+                            <figcaption class="mt-1 text-sm text-muted">{{ __('— Principal, SVPS Nandra') }}</figcaption>
                         </div>
                     </figure>
                 </div>
@@ -202,9 +203,9 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
         <section id="facilities" class="scroll-mt-8 bg-page py-20">
             <div class="container-site">
                 <div class="mx-auto max-w-3xl text-center">
-                    <p class="eyebrow">Facilities</p>
-                    <h2 class="section-title mt-3 sm:text-5xl">Everything a child needs to grow</h2>
-                    <p class="mt-4 text-lg text-muted">Safe, well-equipped spaces for learning, sport and creativity.</p>
+                    <p class="eyebrow">{{ __('Facilities') }}</p>
+                    <h2 class="section-title mt-3 sm:text-5xl">{{ __('Everything a child needs to grow') }}</h2>
+                    <p class="mt-4 text-lg text-muted">{{ __('Safe, well-equipped spaces for learning, sport and creativity.') }}</p>
                 </div>
 
                 <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -225,9 +226,9 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
         <section id="admissions" class="scroll-mt-8 bg-primary py-20 text-white">
             <div class="container-site">
                 <div class="mx-auto max-w-4xl text-center">
-                    <p class="eyebrow">Admissions 2027–28</p>
-                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">Simple, transparent admission in 4 steps</h2>
-                    <p class="mt-4 text-lg text-white/75">Apply online or visit the school office. Track your application status anytime.</p>
+                    <p class="eyebrow">{{ __('Admissions 2027–28') }}</p>
+                    <h2 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-5xl">{{ __('Simple, transparent admission in 4 steps') }}</h2>
+                    <p class="mt-4 text-lg text-white/75">{{ __('Apply online or visit the school office. Track your application status anytime.') }}</p>
                 </div>
 
                 <ol class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -241,8 +242,8 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                 </ol>
 
                 <div class="mt-12 flex flex-wrap justify-center gap-4">
-                    <a href="#" class="btn-accent">Start Online Application</a>
-                    <a href="#" class="btn-white">Download Prospectus</a>
+                    <a href="#" class="btn-accent">{{ __('Start Online Application') }}</a>
+                    <a href="#" class="btn-white">{{ __('Download Prospectus') }}</a>
                 </div>
             </div>
         </section>
@@ -252,11 +253,11 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
             <div class="container-site">
                 <div class="flex flex-wrap items-end justify-between gap-4">
                     <div>
-                        <p class="eyebrow">Stay updated</p>
-                        <h2 class="section-title mt-3 sm:text-5xl">Notices &amp; upcoming events</h2>
+                        <p class="eyebrow">{{ __('Stay updated') }}</p>
+                        <h2 class="section-title mt-3 sm:text-5xl">{{ __('Notices & upcoming events') }}</h2>
                     </div>
                     <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline">
-                        View all notices <x-site.icon name="arrow-right" class="size-4" />
+                        {{ __('View all notices') }} <x-site.icon name="arrow-right" class="size-4" />
                     </a>
                 </div>
 
@@ -279,7 +280,7 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                     </ul>
 
                     <div class="rounded-2xl bg-page p-7">
-                        <h3 class="text-xl font-bold text-ink">Upcoming events</h3>
+                        <h3 class="text-xl font-bold text-ink">{{ __('Upcoming events') }}</h3>
                         <ul class="mt-5 space-y-4">
                             @foreach ($events as $event)
                                 <li class="flex items-center gap-4 rounded-xl bg-white p-4">
@@ -293,7 +294,7 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                                 </li>
                             @endforeach
                         </ul>
-                        <a href="#" class="btn-outline mt-5 w-full">View school calendar</a>
+                        <a href="#" class="btn-outline mt-5 w-full">{{ __('View school calendar') }}</a>
                     </div>
                 </div>
             </div>
@@ -303,9 +304,9 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
         <section id="gallery" class="scroll-mt-8 bg-page py-20">
             <div class="container-site">
                 <div class="mx-auto max-w-2xl text-center">
-                    <p class="eyebrow">Gallery</p>
-                    <h2 class="section-title mt-3 sm:text-5xl">Life at Sanskar Vaily</h2>
-                    <p class="mt-4 text-lg text-muted">Moments from celebrations, sports, labs and classrooms.</p>
+                    <p class="eyebrow">{{ __('Gallery') }}</p>
+                    <h2 class="section-title mt-3 sm:text-5xl">{{ __('Life at Sanskar Vaily') }}</h2>
+                    <p class="mt-4 text-lg text-muted">{{ __('Moments from celebrations, sports, labs and classrooms.') }}</p>
                 </div>
 
                 <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -321,7 +322,7 @@ new #[Title('Sanskar Vaily Public School, Nandra — Nursery to Class 12')] clas
                 </div>
 
                 <div class="mt-10 text-center">
-                    <a href="#" class="btn-outline">Open full gallery</a>
+                    <a href="#" class="btn-outline">{{ __('Open full gallery') }}</a>
                 </div>
             </div>
         </section>
