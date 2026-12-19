@@ -52,9 +52,106 @@ PHP version: 8.5.14
            php artisan filament:install --panels
            php artisan make:filament-user
 
-    c) Filament CRUD automatically generates form fields and table columns based on your database/model information.
-    php artisan make:filament-resource User --generate
-    with View:
-        php artisan make:filament-page ViewUser --resource=UserResource --type=ViewRecord
+    c) Generate a CRUD resource. Filament creates the form fields and
+       table columns from your database table / model:
 
-=========================================
+           php artisan make:filament-resource User --generate
+
+       Add a View page to the resource:
+
+           php artisan make:filament-page ViewUser --resource=UserResource --type=ViewRecord
+
+-----------------------------------------
+5. Install Docker (Windows)
+-----------------------------------------
+    a) Enable WSL (run PowerShell as Administrator, only the first time):
+
+           Enable-WindowsOptionalFeature -Online -FeatureName VirtualMachinePlatform -All
+           wsl --install --no-distribution
+
+       Restart the computer after this step.
+
+    b) Download and install Docker Desktop for Windows:
+
+           https://www.docker.com/products/docker-desktop/
+
+       Open Docker Desktop and wait until it says "Engine running".
+
+    c) Check that Docker works (in the VS Code terminal):
+
+           docker --version
+
+-----------------------------------------
+6. Run Redis in Docker
+-----------------------------------------
+    a) Create and start the Redis container (only the first time):
+
+           docker run -d --name redis -p 6379:6379 -p 8001:8001 redis/redis-stack:latest
+
+       Port 6379 = Redis server (used by Laravel)
+       Port 8001 = Redis Insight (web UI to see the data)
+
+    b) After a restart of the computer, start the same container again
+       (do NOT run "docker run" again, the name "redis" is already used):
+
+           docker start redis
+
+       Stop it:
+
+           docker stop redis
+
+    c) See the data in the browser:
+
+           http://localhost:8001
+
+       Laravel cache data is in database db0 (see step 7c).
+       Search for a key with a pattern, e.g.:  *state_list*
+
+    d) Delete all data in Redis:
+
+           docker exec -it redis redis-cli FLUSHALL
+
+-----------------------------------------
+7. Connect Laravel to Redis
+-----------------------------------------
+    a) Install the Redis client package:
+
+           composer require predis/predis
+
+    b) Set these values in .env:
+
+           REDIS_CLIENT=predis
+           REDIS_HOST=127.0.0.1
+           REDIS_PASSWORD=null
+           REDIS_PORT=6379
+           REDIS_CACHE_DB=0
+
+       REDIS_CLIENT must be "predis". "phpredis" needs the PHP Redis
+       extension, which WAMP does not have (error: Class "Redis" not found).
+
+    c) REDIS_CACHE_DB=0 saves Laravel's cache in database db0.
+       Laravel's default is db1, but Redis Insight shows db0, so without
+       this line the cached data is not visible in Redis Insight.
+
+    d) Clear the config cache after every change in .env:
+
+           php artisan config:clear
+
+    e) Use Redis in code:
+
+           use Illuminate\Support\Facades\Cache;
+
+           $data = Cache::store('redis')->remember('key_name', now()->addDay(), function () {
+               return State::where('is_active', true)->pluck('name', 'id')->toArray();
+           });
+
+       Keys in Redis get two prefixes from APP_NAME in .env, e.g.:
+
+           laravel-database-laravel-cache-key_name
+
+    f) Test the connection:
+
+           php artisan tinker --execute="Cache::store('redis')->put('test', 'ok', 60); echo Cache::store('redis')->get('test');"
+
+       It should print: ok
+---------------------------------------------------------------------
